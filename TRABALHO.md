@@ -14,22 +14,7 @@
 ---
 
 ### b) Diagrama de Casos de Uso
-```plantuml
-@startuml
-actor Cliente
-actor Administrador
-
-usecase "Iniciar Reserva" as UC1
-usecase "Efetivar Reserva" as UC2
-usecase "Alterar Reserva" as UC3
-usecase "Cancelar Reserva" as UC4
-
-Cliente --> UC1
-Cliente --> UC2
-Cliente --> UC3
-Cliente --> UC4
-Administrador --> UC4
-@enduml
+![SAS](NAME)
 ```
 
 ---
