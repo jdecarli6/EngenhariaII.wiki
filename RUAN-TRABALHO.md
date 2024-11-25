@@ -90,3 +90,53 @@ Reserva --> Aeronave
 Voo --> Piloto
 @enduml
 ```
+
+---
+
+### d) Diagrama de Atividades
+```plantuml
+@startuml
+start
+:Iniciar Reserva;
+if (Cliente autenticado?) then (Sim)
+    :Selecionar Origem e Destino;
+    :Escolher Voo;
+    :Reservar Assento;
+else (Não)
+    :Solicitar Autenticação;
+endif
+if (Reserva Confirmada?) then (Sim)
+    :Gerar Código de Reserva;
+    :Enviar Confirmação;
+else (Não)
+    :Cancelar Processo;
+endif
+stop
+@enduml
+```
+
+---
+
+### e) Diagrama de Classes de Implementação
+```plantuml
+@startuml
+class Cliente {
+    +Autenticar(): boolean
+    +RealizarReserva(): Reserva
+}
+
+class Reserva {
+    +Efetivar(): void
+    +Alterar(): void
+    +Cancelar(): void
+}
+
+class Pagamento {
+    +Metodo: String
+    +Parcelas: int
+    +RealizarPagamento(): boolean
+}
+
+Cliente --> Reserva
+Reserva --> Pagamento
+@enduml
